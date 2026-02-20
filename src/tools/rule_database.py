@@ -183,7 +183,7 @@ class RuleDatabase:
         
         result = {
             "applicable_rules": applicable_rules,
-            "triggered_frameworks": list(triggered_frameworks),
+            "triggered_frameworks": [f.value for f in triggered_frameworks],
             "required_actions": list(set(required_actions)),  # Deduplicate
             "rule_count": len(applicable_rules),
             "max_severity": max_severity,
