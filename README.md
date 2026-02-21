@@ -2,14 +2,11 @@
 
 A multi-agent AI system for real-time financial transaction compliance validation.
 
-**Author:** Samuel Jaja
-**Date:** February 2026
-
 ---
 
 ## What This Is
 
-Financial institutions run millions of transactions daily through compliance checks — OFAC sanctions screening, AML pattern detection, BSA regulatory rules. Most of this is still manual or deterministic rule-based engines with 60–90% false positive rates.
+Financial institutions run millions of transactions daily through compliance checks - OFAC sanctions screening, AML pattern detection, BSA regulatory rules. Most of this is still manual or deterministic rule-based engines with some false positive rates.
 
 This system replaces that with a multi-agent pipeline where specialized AI agents run checks in parallel, synthesize findings, and produce an audited decision with full cost and latency tracking.
 
@@ -49,6 +46,21 @@ The same three compliance tools (OFAC, AML, rules) exposed as a standardized MCP
 
 **When to use MCP vs direct function calling:** Direct function calling works when your agent and your tools live in the same codebase. MCP is for when tools need to be independently deployable, shared across multiple agent frameworks, or owned by different teams. In a large financial institution, the OFAC screening tool would be maintained by the sanctions team and versioned separately — MCP is the right abstraction for that organizational boundary.
 
+
+<img width="1208" height="1080" alt="Screenshot 2026-02-21 at 2 30 47 pm" src="https://github.com/user-attachments/assets/29ae792f-1ae6-4a9d-a374-6276de72cb2e" />
+
+
+<img width="1616" height="1065" alt="Screenshot 2026-02-21 at 2 26 23 pm" src="https://github.com/user-attachments/assets/396e7914-86b6-42d1-892d-f49c9a636b60" />
+
+
+<img width="1346" height="1073" alt="image" src="https://github.com/user-attachments/assets/986fb0ea-130c-49d2-822c-f75c4a7fee11" />
+
+
+<img width="1408" height="1068" alt="image" src="https://github.com/user-attachments/assets/9a46782a-05ca-4c37-a19b-e30413331c34" />
+
+
+<img width="1395" height="1079" alt="image" src="https://github.com/user-attachments/assets/5c373e8f-ec77-4bee-b4fd-c4aa9b0108ef" />
+
 ---
 
 ## Why Multi-Agent for This Problem
@@ -73,6 +85,8 @@ The system supports both via `LLM_PROVIDER` environment variable. For a bank, Az
 - Azure OpenAI is hosted within your Azure tenant, covered by enterprise DPA agreements, and supports private endpoints
 
 The implementation is in `src/agents/base.py` — same `AsyncAzureOpenAI` vs `AsyncOpenAI` client switch based on config.
+
+<img width="1899" height="913" alt="Screenshot 2026-02-21 at 3 10 34 pm" src="https://github.com/user-attachments/assets/f262e3b5-4a7b-4c87-be12-b746c34b6a5b" />
 
 ---
 
@@ -103,19 +117,19 @@ cp .env.example .env
 
 ```bash
 # Low-risk transaction (APPROVE)
-python examples/approved_case.py
+python -m examples.approved_case 
 
 # Medium-risk transaction (HOLD)
-python examples/flagged_case.py
+python -m examples.flagged_case 
 
 # High-risk transaction (REJECT/HOLD)
-python examples/rejected_case.py
+python -m examples.rejected_case  
 
 # Run all three examples
 make run-example
 
 # Agents SDK demo (same result, different architecture)
-python examples/agents_sdk_demo.py
+python -m examples.agents_sdk_demo
 
 # MCP server (exposes tools via stdio for any MCP client)
 python -m src.mcp_server
@@ -132,6 +146,9 @@ pytest tests/ -v
 
 16 tests passing. Tests cover individual agent logic and end-to-end orchestrator behavior.
 
+<img width="1910" height="774" alt="Screenshot 2026-02-21 at 3 18 24 pm" src="https://github.com/user-attachments/assets/22df3a14-64f0-43db-a1b0-854a907a44bb" />
+
+
 ---
 
 ## Observability
@@ -139,6 +156,15 @@ pytest tests/ -v
 Every transaction run generates a Langfuse trace with per-agent spans, token usage, latency, and cost. This is a compliance requirement — you need an immutable audit trail showing which agent flagged what, on which data, at what time.
 
 The `@observe` decorator on each agent and MCP tool automatically captures input, output, latency, and cost. Traces appear in the Langfuse dashboard with the full call tree.
+
+<img width="1904" height="905" alt="Screenshot 2026-02-21 at 2 54 47 pm" src="https://github.com/user-attachments/assets/81c8c5b8-ea49-4a22-882f-a3bdb1223765" />
+
+
+<img width="1907" height="910" alt="image" src="https://github.com/user-attachments/assets/0fa67771-7b3e-4a84-9c5e-cae0f1a00be0" />
+
+
+<img width="1901" height="907" alt="Screenshot 2026-02-21 at 2 57 39 pm" src="https://github.com/user-attachments/assets/39703c54-a800-4a40-9841-f3b77b60ae64" />
+
 
 ---
 
