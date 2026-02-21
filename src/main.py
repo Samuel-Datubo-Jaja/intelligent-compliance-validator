@@ -96,7 +96,29 @@ def main():
     print("\n" + "=" * 80)
     print("COMPLIANCE VALIDATION SUMMARY")
     print("=" * 80)
-    print(result.to_dict())
+    print(f"Transaction ID:      {result.transaction_id}")
+    print(f"Decision:            {result.decision.value.upper()}")
+    print(f"Risk Score:          {result.risk_score:.1f}/10")
+    print(f"Confidence:          {result.confidence:.0%}")
+    print(f"Human Review:        {result.requires_human_review}")
+    print(f"Processing Time:     {result.total_processing_time_ms}ms")
+    print(f"Total Cost:          ${result.total_cost_usd:.4f}")
+
+    print(f"\nFlags ({len(result.flags)}):")
+    for flag in result.flags:
+        print(f"  • {flag}")
+
+    print(f"\nRecommended Actions ({len(result.recommended_actions)}):")
+    for action in result.recommended_actions:
+        print(f"  • {action}")
+
+    print(f"\nAgent Performance:")
+    for agent_response in result.agent_responses:
+        print(f"  • {agent_response.agent_name}: "
+              f"{agent_response.processing_time_ms}ms | "
+              f"confidence: {agent_response.confidence:.0%} | "
+              f"cost: ${agent_response.cost_usd:.4f}")
+
     print("=" * 80)
     
     return result

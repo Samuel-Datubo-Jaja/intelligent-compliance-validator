@@ -144,7 +144,7 @@ tools = [{
 - Multiple agent frameworks or teams need to consume the same tools
 - You need organizational boundaries between the compliance tooling team and the AI agent team
 
-In a bank like BNY Mellon, the OFAC screening service would be maintained by the sanctions compliance team, not the AI team. That team would expose it as an MCP server (or equivalent). The AI agents would connect to it without caring about the implementation. That's the scenario `src/mcp_server.py` demonstrates.
+In a large financial institution, the OFAC screening service would be maintained by the sanctions compliance team, not the AI team. That team would expose it as an MCP server (or equivalent). The AI agents would connect to it without caring about the implementation. That's the scenario `src/mcp_server.py` demonstrates.
 
 ---
 

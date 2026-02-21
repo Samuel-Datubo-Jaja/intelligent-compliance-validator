@@ -6,7 +6,7 @@ MCP-compatible agent or framework can call them without knowing the
 implementation details.
 
 WHY MCP HERE?
-In a real BNY Mellon environment, compliance tools (OFAC, AML, rules)
+In a real enterprise environment, compliance tools (OFAC, AML, rules)
 are maintained by separate teams and must be:
 - Independently deployable and versioned
 - Callable from any agent framework (LangChain, AutoGen, custom)

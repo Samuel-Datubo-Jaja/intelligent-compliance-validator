@@ -2,7 +2,6 @@
 
 A multi-agent AI system for real-time financial transaction compliance validation.
 
-**Built for:** BNY Mellon GenAI Engineer Technical Assessment
 **Author:** Samuel Jaja
 **Date:** February 2026
 
@@ -48,7 +47,7 @@ Same tools, same use case, using the OpenAI Agents SDK (`agents` package). Singl
 
 The same three compliance tools (OFAC, AML, rules) exposed as a standardized MCP (Model Context Protocol) server using FastMCP.
 
-**When to use MCP vs direct function calling:** Direct function calling works when your agent and your tools live in the same codebase. MCP is for when tools need to be independently deployable, shared across multiple agent frameworks, or owned by different teams. In a bank like BNY Mellon, the OFAC screening tool would be maintained by the sanctions team and versioned separately — MCP is the right abstraction for that organizational boundary.
+**When to use MCP vs direct function calling:** Direct function calling works when your agent and your tools live in the same codebase. MCP is for when tools need to be independently deployable, shared across multiple agent frameworks, or owned by different teams. In a large financial institution, the OFAC screening tool would be maintained by the sanctions team and versioned separately — MCP is the right abstraction for that organizational boundary.
 
 ---
 
@@ -203,5 +202,4 @@ intelligent-compliance-validator/
 
 **Samuel Jaja**
 Email: samuel.jaja21@gmail.com
-
-Built for BNY Mellon GenAI Engineer Technical Assessment, February 2026.
+LinkedIn: [linkedin.com/in/samuel-jaja](https://www.linkedin.com/in/samuel-jaja/)
